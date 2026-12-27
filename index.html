@@ -10,18 +10,18 @@
 <meta name="keywords" content="scaffolding Singapore, scaffold contractor Singapore, MOM approved scaffolding, HDB scaffolding, industrial scaffolding Singapore, bizSAFE Star scaffolding, system scaffolding, facade scaffolding Singapore, tube clamp scaffolding, Gtech Scaffolding, Tuas scaffolding"/>
 <meta name="author" content="Gtech Scaffolding Pte Ltd"/>
 <meta name="robots" content="index, follow"/>
-<link rel="canonical" href="https://gtechscaffolding.com.sg/"/>
+<link rel="canonical" href="https://vimalpachamuthu.github.io/gtechscaffoldingpteltd/"/>
 
 <!-- Open Graph (controls how your site looks when shared or previewed) -->
 <meta property="og:title" content="Gtech Scaffolding | MOM Approved Scaffold Contractor Singapore"/>
 <meta property="og:description" content="Professional scaffolding solutions across Singapore. MOM Approved, bizSAFE Star, ISO certified. HDB, commercial & industrial projects. Call 6287 4006."/>
 <meta property="og:type" content="website"/>
-<meta property="og:url" content="https://gtechscaffolding.com.sg/"/>
+<meta property="og:url" content="https://vimalpachamuthu.github.io/gtechscaffoldingpteltd/"/>
 <meta property="og:locale" content="en_SG"/>
 <meta property="og:site_name" content="Gtech Scaffolding"/>
-<meta property="og:image" content="https://gtechscaffolding.com.sg/images/project22.jpg"/>
-<meta property="og:image:width" content="4096"/>
-<meta property="og:image:height" content="1844"/>
+<meta property="og:image" content="https://vimalpachamuthu.github.io/gtechscaffoldingpteltd/images/project8.jpg"/>
+<meta property="og:image:width" content="1200"/>
+<meta property="og:image:height" content="1600"/>
 <meta name="twitter:card" content="summary_large_image"/>
 <meta name="theme-color" content="#0a1628"/>
 
@@ -32,8 +32,8 @@
   "@type": "LocalBusiness",
   "name": "Gtech Scaffolding Pte Ltd",
   "description": "MOM Approved scaffold contractor in Singapore offering system scaffolding, facade works, tube and clamp scaffolding, and scaffolding inspections for HDB, commercial and industrial projects.",
-  "url": "https://gtechscaffolding.com.sg/",
-  "image": "https://gtechscaffolding.com.sg/images/project22.jpg",
+  "url": "https://vimalpachamuthu.github.io/gtechscaffoldingpteltd/",
+  "image": "https://vimalpachamuthu.github.io/gtechscaffoldingpteltd/images/project8.jpg",
   "telephone": "+6562874006",
   "email": "gtechscaff@singnet.com.sg",
   "address": {
@@ -53,7 +53,6 @@
   ]
 }
 </script>
-<link rel="preload" as="image" href="images/project22.jpg"/>
 <link rel="preconnect" href="https://fonts.googleapis.com"/>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
 <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Barlow:wght@400;600;700&display=swap" rel="stylesheet"/>
@@ -124,11 +123,12 @@
   .hero {
     min-height:min(100svh, 1000px); padding:calc(var(--nav-h) + 8rem) var(--gutter) 3.5rem;
     display:flex; flex-direction:column; justify-content:flex-end; align-items:flex-start;
-    background:
-      linear-gradient(to top, var(--navy) 4%, rgba(10,22,40,0.82) 34%, rgba(10,22,40,0) 72%),
-      linear-gradient(to right, rgba(10,22,40,0.72), rgba(10,22,40,0) 65%),
-      url("images/project22.jpg") 70% 20% / cover no-repeat var(--navy);
+    position:relative; overflow:hidden;
+    background:radial-gradient(ellipse at 74% 45%, #2a5599 0%, var(--blue) 28%, var(--navy) 72%);
   }
+  .hero canvas { position:absolute; inset:0; width:100%; height:100%; }
+  .hero::after { content:""; position:absolute; inset:0; background:linear-gradient(to top, var(--navy) 3%, rgba(10,22,40,0.7) 22%, rgba(10,22,40,0) 48%); }
+  .hero h1, .hero-row { position:relative; z-index:1; }
   .hero h1 { font-size:clamp(5rem, 14.5vw, 13rem); line-height:0.84; margin-left:-0.03em; }
   .hero h1 span { display:block; overflow:hidden; padding-top:0.06em; }
   .hero h1 b { display:block; font-weight:400; animation:raise 0.8s cubic-bezier(0.2,0.8,0.2,1) both; }
@@ -256,11 +256,10 @@
     .nav-logo { font-size:1.5rem; letter-spacing:1px; }
     .nav-cta { display:none; }
     .hero {
-      background:
-        linear-gradient(to top, var(--navy) 12%, rgba(10,22,40,0.84) 48%, rgba(10,22,40,0) 78%),
-        url("images/project22.jpg") 62% 0 / auto 78% no-repeat var(--navy);
+      background:radial-gradient(ellipse at 60% 30%, #2a5599 0%, var(--blue) 35%, var(--navy) 78%);
       padding-bottom:2rem;
     }
+    .hero::after { background:linear-gradient(to top, var(--navy) 24%, rgba(10,22,40,0.8) 52%, rgba(10,22,40,0) 74%); }
     .hero h1 { font-size:24.5vw; }
     .hero p { font-size:1.1rem; }
     .hero-btns, .hero-btns .btn { width:100%; }
@@ -311,6 +310,7 @@
 <main>
 <!-- HERO -->
 <section class="hero" id="home">
+  <canvas id="heroScene" aria-hidden="true"></canvas>
   <h1><span><b>Build safe.</b></span> <span><b>Build high.</b></span></h1>
   <div class="hero-row">
     <p>Singapore's trusted scaffold contractor since 2009. Professional, safe and reliable scaffolding, from HDB estates to major industrial sites.</p>
@@ -584,6 +584,134 @@
     document.querySelectorAll('.float-wa, .call-bar').forEach(el => el.classList.toggle('at-cta', ctaZones.size > 0));
   }, { rootMargin: '0px 0px -25% 0px' });
   [document.querySelector('.hero'), $('quote')].forEach(el => ctaObserver.observe(el));
+
+  // HERO ANIMATION: a scaffold tower that goes up level by level, then turns slowly
+  (() => {
+    const canvas = $('heroScene');
+    const hero = canvas.parentElement;
+    const ctx = canvas.getContext('2d');
+    const BAYS_X = 5, BAYS_Z = 4, LIFTS = 8, BAY = 1, LIFT = 0.95, GAP = 0.55;
+    const BUILD_MS = 5200, FRAME_MS = 1000 / 40;
+    const HX = BAYS_X * BAY / 2, HZ = BAYS_Z * BAY / 2;
+    let W = 0, H = 0, view = {}, elapsed = 0, last = 0, visible = true, raf = 0;
+
+    // The four sides of the tower: start corner, direction along the side, outward direction, number of bays
+    const SIDES = [
+      { x: -HX, z: HZ, dx: 1, dz: 0, nx: 0, nz: 1, bays: BAYS_X },
+      { x: HX, z: HZ, dx: 0, dz: -1, nx: 1, nz: 0, bays: BAYS_Z },
+      { x: HX, z: -HZ, dx: -1, dz: 0, nx: 0, nz: -1, bays: BAYS_X },
+      { x: -HX, z: -HZ, dx: 0, dz: 1, nx: -1, nz: 0, bays: BAYS_Z }
+    ];
+
+    const resize = () => {
+      const ratio = Math.min(devicePixelRatio || 1, 2);
+      W = hero.clientWidth; H = hero.clientHeight;
+      canvas.width = W * ratio; canvas.height = H * ratio;
+      ctx.setTransform(ratio, 0, 0, ratio, 0, 0);
+      const narrow = W < 760;
+      view = narrow
+        ? { x: W * 0.6, base: H * 0.68, scale: Math.min(W * 1.55, H * 0.98) }
+        : { x: W * 0.765, base: H * 0.97, scale: Math.min(H * 1.12, W * 0.8) };
+    };
+
+    const project = (x, y, z, turn) => {
+      const c = Math.cos(turn), s = Math.sin(turn);
+      const depth = 15 + -(x * s + z * c);
+      const k = view.scale / depth;
+      return [view.x + (x * c - z * s) * k, view.base - (y - 0.6) * k * 1.12, k];
+    };
+    const ease = t => 1 - Math.pow(1 - Math.min(Math.max(t, 0), 1), 3);
+
+    const drawSide = (side, turn, level, front) => {
+      const at = (u, y, out) => project(side.x + side.dx * u + side.nx * out, y, side.z + side.dz * u + side.nz * out, turn);
+      const steel = new Path2D(), brace = new Path2D(), edge = new Path2D(), joints = [];
+      const add = (path, a, b) => { path.moveTo(a[0], a[1]); path.lineTo(b[0], b[1]); };
+      const decks = [];
+      const from = -GAP, to = side.bays * BAY + GAP;
+      for (let l = 0; l <= LIFTS; l++) {
+        const grow = ease(level - l);
+        if (grow <= 0) break;
+        const y = l * LIFT, top = y + LIFT * grow * (l === LIFTS ? 0.6 : 1);
+        for (let b = 0; b <= side.bays; b++) {
+          const u = b === 0 ? from : b === side.bays ? to : b * BAY;
+          add(steel, at(u, y, GAP), at(u, top, GAP));
+          if (front) add(brace, at(u, y, GAP * 0.35), at(u, top, GAP * 0.35));
+          if (front && grow > 0.9 && l > 0) joints.push(at(u, y, GAP));
+        }
+        const across = ease((level - l - 0.35) * 1.6);
+        if (across > 0 && l > 0) {
+          const end = from + (to - from) * across;
+          decks.push([at(from, y, GAP), at(end, y, GAP), at(end, y, GAP * 0.2), at(from, y, GAP * 0.2)]);
+          add(edge, at(from, y + 0.05, GAP), at(end, y + 0.05, GAP));
+          add(steel, at(from, y + LIFT * 0.52, GAP), at(end, y + LIFT * 0.52, GAP));
+          add(steel, at(from, y + LIFT * 0.28, GAP), at(end, y + LIFT * 0.28, GAP));
+        }
+        if (l < LIFTS && level - l > 0.7) {
+          const t = ease((level - l - 0.7) * 2);
+          for (let b = l % 2; b < side.bays; b += 2) {
+            const a = at(b * BAY, y, GAP), c = at((b + 1) * BAY, y + LIFT, GAP);
+            add(brace, a, [a[0] + (c[0] - a[0]) * t, a[1] + (c[1] - a[1]) * t]);
+          }
+        }
+      }
+      if (front) {
+        ctx.fillStyle = 'rgba(42,74,124,0.85)';
+        decks.forEach(d => { ctx.beginPath(); d.forEach((p, i) => i ? ctx.lineTo(p[0], p[1]) : ctx.moveTo(p[0], p[1])); ctx.fill(); });
+      }
+      const unit = view.scale / 760;
+      ctx.lineWidth = (front ? 1.3 : 1) * unit; ctx.strokeStyle = front ? 'rgba(150,178,214,0.65)' : 'rgba(80,115,165,0.35)'; ctx.stroke(brace);
+      ctx.lineWidth = (front ? 2.4 : 1.2) * unit; ctx.strokeStyle = front ? '#dde6f0' : 'rgba(110,145,195,0.4)'; ctx.stroke(steel);
+      if (front) {
+        ctx.lineWidth = 3.6 * unit; ctx.strokeStyle = '#e8332a'; ctx.stroke(edge);
+        ctx.fillStyle = '#c9a84c';
+        joints.forEach(p => { const s = p[2] * 0.105; ctx.fillRect(p[0] - s / 2, p[1] - s / 2, s, s); });
+      }
+    };
+
+    const drawBuilding = (side, turn, shade) => {
+      const inset = 0.12, top = LIFTS * LIFT - 0.35, len = side.bays * BAY;
+      const at = (u, y) => project(side.x + side.dx * u - side.nx * inset, y, side.z + side.dz * u - side.nz * inset, turn);
+      const quad = (u0, u1, y0, y1) => {
+        ctx.beginPath();
+        [at(u0, y0), at(u1, y0), at(u1, y1), at(u0, y1)].forEach((p, i) => i ? ctx.lineTo(p[0], p[1]) : ctx.moveTo(p[0], p[1]));
+        ctx.fill();
+      };
+      ctx.fillStyle = shade; quad(inset, len - inset, 0, top);
+      for (let l = 0; l < LIFTS; l++) for (let b = 0; b < side.bays; b++) {
+        const lit = (l * 7 + b * 5 + side.bays * 3) % 9 === 0;
+        ctx.fillStyle = lit ? 'rgba(201,168,76,0.75)' : 'rgba(10,22,40,0.55)';
+        quad(b * BAY + 0.22, b * BAY + 0.78, l * LIFT + 0.24, l * LIFT + 0.68);
+      }
+    };
+
+    const draw = () => {
+      ctx.clearRect(0, 0, W, H);
+      const level = elapsed / BUILD_MS * (LIFTS + 1.8);
+      const turn = -0.62 + Math.sin(elapsed / 9000) * 0.2;
+      const facing = s => s.nx * Math.sin(turn) + s.nz * Math.cos(turn) > 0.12;
+      SIDES.filter(s => !facing(s)).forEach(s => drawSide(s, turn, level, false));
+      SIDES.filter(facing).forEach(s => drawBuilding(s, turn, s.nz ? '#1a3a6e' : '#132b54'));
+      SIDES.filter(facing).forEach(s => drawSide(s, turn, level, true));
+    };
+
+    const frame = now => {
+      raf = requestAnimationFrame(frame);
+      if (now - last < FRAME_MS - 2) return;
+      elapsed += Math.min(now - last, 60);
+      last = now;
+      draw();
+    };
+    const start = () => {
+      cancelAnimationFrame(raf);
+      if (visible && !document.hidden && !reducedMotion) { last = performance.now(); raf = requestAnimationFrame(frame); }
+    };
+    resize();
+    if (reducedMotion) elapsed = BUILD_MS * 1.2;
+    draw();
+    new ResizeObserver(() => { resize(); draw(); }).observe(hero);
+    new IntersectionObserver(([e]) => { visible = e.isIntersecting; start(); }).observe(hero);
+    document.addEventListener('visibilitychange', start);
+  })();
 
   // COUNTERS
   const count = el => {
